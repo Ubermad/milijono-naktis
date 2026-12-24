@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="lt"><head><meta charset="utf-8">
+<title>Milijono naktis</title>
+<meta name="claude:search" content="A Lithuanian-language TV quiz show game for four players sharing one screen. Players pick questions worth 10 000 to 100 000 from a four-topic board, answer from four choices, and steal when someone misses. Dark blue stage with light beams, gold hexagons, cartoon contestants and a talking beet-soup presenter. Similar to Jeopardy and Who Wants to Be a Millionaire; trivia, party game, viktorina.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Encode+Sans+Semi+Condensed:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#03041a">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Milijonas">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+</head><body>
+<canvas id="stage"></canvas>
+<main id="app">
+ <section id="title" class="screen on">
+  <h1>Milijono naktis</h1>
+  <div class="cast" id="cast"></div>
+  <div class="row"><button id="resume" class="btn" hidden>Tęsti žaidimą</button><button id="start" class="btn gold">Pradėti žaidimą</button><button id="how" class="btn">Kaip žaisti</button></div>
+  <p class="turnhint">Pasukite telefoną horizontaliai</p>
+ </section>
+ <section id="board" class="screen">
+  <div class="top"><div class="hostbox"></div><div class="bubble"></div></div>
+  <div class="grid" id="grid"></div>
+  <div class="players" id="players"></div>
+ </section>
+ <section id="quiz" class="screen">
+  <div class="upper">
+   <div class="left"><div class="hostbox"></div><div class="bubble"></div></div>
+   <div class="visual" id="visual"></div>
+   <div class="side" id="side"></div>
+  </div>
+  <div class="line"><div class="loz q"><div id="qtext"></div></div></div>
+  <div class="answers" id="answers"></div>
+ </section>
+ <section id="end" class="screen">
+  <h2 id="winner"></h2>
+  <div class="podium" id="podium"></div>
+  <div class="endrow"><div class="hostbox"></div><div class="bubble"></div><button id="again" class="btn gold">Žaisti dar kartą</button></div>
+ </section>
+</main>
+<div id="card" hidden></div>
+<canvas id="fx"></canvas>
+<nav id="tools"><button id="full" aria-label="Visas ekranas"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="snd" aria-label="Garsas"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 9q2 3 0 6M19 6q4 6 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg></button><button id="menu" aria-label="Meniu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></nav>
+<div id="panel" hidden><div class="sheet" role="dialog" aria-modal="true"></div></div>
+<script src="questions.js"></script><script src="flags.js"></script><script src="art.js"></script><script src="sound.js"></script><script src="stage.js"></script><script src="game.js"></script>
+<script>navigator.serviceWorker?.register("sw.js").catch(()=>{})</script>
+</body></html>
